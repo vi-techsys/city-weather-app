@@ -1,0 +1,61 @@
+a{
+    text-decoration: none;
+    color: #0056b3;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f3;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    text-align: center;
+}
+
+#results{
+    width: 90%;
+    margin: auto;
+    text-align: center;
+}
+
+input, select, button {
+    padding: 5px 10px;
+    margin: 0 5px 25px 5px;
+}
+input{
+    min-width: 200px;
+    width: 30%;
+}
+select{
+    cursor: pointer;
+}
+button {
+    cursor: pointer;
+    background: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    width: 100px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+.error {
+    color: red;
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 5px;
+}

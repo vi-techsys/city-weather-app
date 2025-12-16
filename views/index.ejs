@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>City Weather App</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1><a href="/">City Weather Search</a></h1>
+
+      <% if (typeof error === 'string' && error.length) { %>
+      <p class="error"><%= error %></p>
+      <% } %>
+
+      <form action="/search" method="GET">
+        <input type="text" name="city" placeholder="City Name" required />
+
+        <div class="options">
+          <label>
+            Units:
+            <select name="units">
+              <option value="C">Celsius</option>
+              <option value="F">Fahrenheit</option>
+            </select>
+          </label>
+
+          <label>
+            Lang.:
+            <select name="lang">
+              <option value="en">English</option>
+              <option value="sp">Spanish</option>
+            </select>
+          </label>
+
+          <br />
+
+          <label>
+            Type:
+            <select name="forecast">
+              <option value="1">1-Day</option>
+              <option value="5">5-Days</option>
+            </select>
+          </label>
+        </div>
+
+        <button type="submit">SUBMIT</button>
+      </form>
+
+      <% if (weather) { %>
+      <div id="results">
+        <h2>
+          Weather for <%= city %> (<%= forecast === '5' ? '5-Day Forecast' :
+          'Today\'s Forecast' %>)
+        </h2>
+
+        <% if (forecast === '5') { %>
+        <div class="forecast-grid">
+          <% weather.list.forEach(item => { %>
+          <div class="card">
+            <p><%= item.dt_txt %></p>
+            <img
+              src="https://openweathermap.org/img/wn/<%= item.weather[0].icon %>@2x.png"
+            />
+            <p><%= item.main.temp %>°</p>
+            <p><%= item.weather[0].description %></p>
+            <p>Humidity: <%= item.main.humidity %>%</p>
+            <p>Wind: <%= item.wind.speed %></p>
+          </div>
+          <% }) %>
+        </div>
+        <% } else { %>
+        <div class="card">
+          <img
+            src="https://openweathermap.org/img/wn/<%= weather.weather[0].icon %>@2x.png"
+          />
+          <p>Temperature: <%= weather.main.temp %>°</p>
+          <p>Condition: <%= weather.weather[0].description %></p>
+          <p>Humidity: <%= weather.main.humidity %>%</p>
+          <p>Wind Speed: <%= weather.wind.speed %></p>
+        </div>
+        <% } %>
+      </div>
+      <% } %>
+    </div>
+  </body>
+</html>
